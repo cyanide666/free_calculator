@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#1f1f1f;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.calculator{
+    width:420px;
+    background:#2b2b2b;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+#display{
+    width:100%;
+    height:80px;
+    background:#111;
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    padding:15px;
+    font-size:32px;
+    text-align:right;
+    margin-bottom:20px;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    border-radius:12px;
+    font-size:28px;
+    height:75px;
+    transition:.2s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.num{
+    background:#4a4a4a;
+    color:white;
+}
+
+.op{
+    background:#ff9800;
+    color:white;
+}
+
+.clear{
+    background:#e25555;
+    color:white;
+}
+
+.solution{
+    margin-top:15px;
+    width:100%;
+    height:75px;
+    background:#2196f3;
+    color:white;
+    font-size:22px;
+}
+
+/* Modal */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modal-content{
+    width:380px;
+    background:#2d2d2d;
+    color:white;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    animation:popup .25s ease;
+}
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.close{
+    float:right;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.modal h2{
+    margin-top:10px;
+    margin-bottom:20px;
+}
+
+.plan{
+    background:#3b3b3b;
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:15px;
+}
+
+.plan h3{
+    margin-bottom:8px;
+}
+
+.plan p{
+    margin-bottom:12px;
+    font-size:18px;
+}
+
+.subscribe-btn{
+    width:100%;
+    height:45px;
+    border:none;
+    border-radius:10px;
+    background:#2196f3;
+    color:white;
+    font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<div class="calculator">
+
+<input type="text" id="display" readonly>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearDisplay()">C</button>
+<button class="op" onclick="append('/')">/</button>
+<button class="op" onclick="append('*')">*</button>
+<button class="op" onclick="backspace()">⌫</button>
+
+<button class="num" onclick="append('7')">7</button>
+<button class="num" onclick="append('8')">8</button>
+<button class="num" onclick="append('9')">9</button>
+<button class="op" onclick="append('-')">-</button>
+
+<button class="num" onclick="append('4')">4</button>
+<button class="num" onclick="append('5')">5</button>
+<button class="num" onclick="append('6')">6</button>
+<button class="op" onclick="append('+')">+</button>
+
+<button class="num" onclick="append('1')">1</button>
+<button class="num" onclick="append('2')">2</button>
+<button class="num" onclick="append('3')">3</button>
+<button class="op" onclick="calculate()">=</button>
+
+<button class="num" onclick="append('0')">0</button>
+<button class="num" onclick="append('.')">.</button>
+
+</div>
+
+<button class="solution" onclick="openPremium()">
+Solution 🔒
+</button>
+
+</div>
+
+<!-- Premium Modal -->
+
+<div class="modal" id="premiumModal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closePremium()">&times;</span>
+
+<h2>🔒 Premium Solutions</h2>
+
+<p style="margin-bottom:20px;">
+Unlock step-by-step solutions.
+</p>
+
+<div class="plan">
+    <h3>Monthly Plan</h3>
+    <p>৳399 / Month</p>
+    <button class="subscribe-btn"
+            onclick="subscribe('Monthly')">
+        Subscribe Now
+    </button>
+</div>
+
+<div class="plan">
+    <h3>Yearly Plan</h3>
+    <p>৳3990 / Year</p>
+    <button class="subscribe-btn"
+            onclick="subscribe('Yearly')">
+        Subscribe Now
+    </button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+const display = document.getElementById("display");
+
+function append(value){
+    display.value += value;
+}
+
+function clearDisplay(){
+    display.value = "";
+}
+
+function backspace(){
+    display.value = display.value.slice(0,-1);
+}
+
+function calculate(){
+    try{
+        display.value = eval(display.value);
+    }
+    catch{
+        display.value = "Error";
+    }
+}
+
+function openPremium(){
+    document.getElementById("premiumModal").style.display = "flex";
+}
+
+function closePremium(){
+    document.getElementById("premiumModal").style.display = "none";
+}
+
+function subscribe(plan){
+    // Redirect subscriptions to CyberRookie Facebook page
+    const url = "https://www.facebook.com/CyberRookieLTD/";
+    window.location.href = url;
+}
+
+window.onclick = function(event){
+
+    const modal =
+    document.getElementById("premiumModal");
+
+    if(event.target === modal){
+        closePremium();
+    }
+}
+
+</script>
+
+</body>
+</html>
